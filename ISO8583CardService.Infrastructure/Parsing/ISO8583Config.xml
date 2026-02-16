@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<n8583-config>
+	<!-- ISO Headers for each message type -->
+	<header type="0100">ISO015000050</header>
+	<header type="0110" ref="0100" />
+	<header type="0200">ISO015000050</header>
+	<!-- <header type="0210" ref="0200" /> -->
+
+	<!-- Message Template for 0100 (Authorization Request) - Card Activation -->
+	<template type="0100">
+		<field num="3" type="NUMERIC" length="6">000000</field>
+		<field num="41" type="ALPHA" length="8">TERM0001</field>
+		<field num="48" type="LLLVAR">ACTIVATION_REQUEST</field>
+	</template>
+
+	<!-- Parsing Template for 0100 (Authorization Request) -->
+	<parse type="0100">
+		<field num="2" type="LLVAR" />
+		<field num="3" type="NUMERIC" length="6" />
+		<field num="7" type="DATE10" />
+		<field num="11" type="NUMERIC" length="6" />
+		<field num="41" type="ALPHA" length="8" />
+		<!-- <field num="48" type="LLLVAR" /> -->
+	</parse>
+
+	<!-- Parsing Template for 0110 (Authorization Response) -->
+	<parse type="0110">
+		<field num="2" type="LLVAR" />
+		<field num="3" type="NUMERIC" length="6" />
+		<field num="7" type="DATE10" />
+		<field num="11" type="NUMERIC" length="6" />
+		<field num="38" type="NUMERIC" length="6" />
+		<field num="39" type="NUMERIC" length="2" />
+		<field num="41" type="ALPHA" length="8" />
+		<field num="48" type="LLLVAR" />
+	</parse>
+
+	<!-- Message Template for 0200 (Financial Request) - Card Activation -->
+	<template type="0200" extends="0100">
+		<field num="4" type="AMOUNT">000000000000</field>
+	</template>
+
+	<!-- Parsing Template for 0200 (Financial Request) -->
+	<parse type="0200" extends="0100">
+		<field num="4" type="AMOUNT" />
+		<field num="52" type="BINARY" length="8" />
+	</parse>
+
+	<!-- Parsing Template for 0210 (Financial Response) -->
+	<parse type="0210">
+		<field num="2" type="LLVAR" />
+		<field num="3" type="NUMERIC" length="6" />
+		<field num="4" type="AMOUNT" />
+		<field num="7" type="DATE10" />
+		<field num="11" type="NUMERIC" length="6" />
+		<field num="38" type="NUMERIC" length="6" />
+		<field num="39" type="NUMERIC" length="2" />
+		<field num="41" type="ALPHA" length="8" />
+		<field num="48" type="LLLVAR" />
+	</parse>
+</n8583-config>

@@ -10,4 +10,8 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ISO8583CardService.Infrastructure\ISO8583CardService.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>
